@@ -1,0 +1,14 @@
+@use "./base/index" as *;
+@use "./components/index" as *;
+
+// 🌗 Optional overrides for light/dark mode
+@media (prefers-color-scheme: light) {
+  :root {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+  }
+
+  button {
+    background-color: #f9f9f9;
+  }
+}

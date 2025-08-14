@@ -1,0 +1,25 @@
+@use "../base/index" as *;
+
+.projects {
+  padding: 4rem 0;
+
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    li {
+      background: #f1f1f1;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--color-text);
+    }
+  }
+}

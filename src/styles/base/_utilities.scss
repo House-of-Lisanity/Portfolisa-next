@@ -1,0 +1,80 @@
+// Text / background color helpers
+.text-primary {
+  color: var(--color-primary);
+}
+.text-accent {
+  color: var(--color-accent);
+}
+.text-subtle {
+  color: var(--color-subtext);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+}
+.bg-accent {
+  background-color: var(--color-accent);
+}
+.bg-light {
+  background-color: var(--color-bg);
+}
+
+// Generic button
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+  }
+}
+
+// CTA button layout
+.ctas {
+  display: flex;
+  gap: 16px;
+
+  a {
+    appearance: none;
+    border-radius: 128px;
+    height: 48px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 500;
+
+    &.primary {
+      background: var(--color-primary);
+      color: var(--color-white);
+      gap: 8px;
+    }
+
+    &.secondary {
+      border-color: rgba(0, 0, 0, 0.08);
+      min-width: 158px;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ctas a.primary:hover {
+    background: #383838;
+  }
+
+  .ctas a.secondary:hover {
+    background: #f2f2f2;
+  }
+}
