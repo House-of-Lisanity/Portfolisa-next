@@ -1,24 +1,51 @@
-@use "../base/index" as *;
-
 .project-card {
-  border-bottom: 1px solid #e5e5e5;
-  padding-bottom: 2rem;
+  background: var(--color-white);
+  border-radius: 0.5rem;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  padding: 1.5rem;
+  text-align: left;
 
   h3 {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
   }
 
   img,
   iframe {
     width: 100%;
+    height: auto;
     border-radius: 0.5rem;
     margin-bottom: 1rem;
   }
 
   .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
     margin-top: 1rem;
+  }
+
+  video,
+  iframe {
+    display: block;
+    max-width: 640px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 1rem auto;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Moved to top level so detail page picks it up */
+.media-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+
+  iframe,
+  video,
+  img {
+    max-width: 640px;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   }
 }

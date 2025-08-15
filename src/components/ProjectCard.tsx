@@ -10,6 +10,7 @@ export default function ProjectCard({
   compact?: boolean;
 }) {
   const isGoogleDrive = project.videoUrl?.includes("drive.google.com");
+  const isMp4 = project.videoUrl?.toLowerCase().endsWith(".mp4");
 
   return (
     <div className="project-card">
@@ -22,18 +23,37 @@ export default function ProjectCard({
       {!compact && (
         <>
           {project.videoUrl ? (
-            <div>
+            isGoogleDrive ? (
+              <div>
+                <iframe
+                  src={project.videoUrl.replace("/view", "/preview")}
+                  title={project.title}
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                />
+              </div>
+            ) : isMp4 ? (
+              <video
+                src={project.videoUrl}
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls={false}
+                style={{
+                  width: "100%",
+                  height: "auto",
+                  borderRadius: "0.5rem",
+                }}
+              />
+            ) : (
               <iframe
-                src={
-                  isGoogleDrive
-                    ? project.videoUrl.replace("/view", "/preview")
-                    : project.videoUrl
-                }
+                src={project.videoUrl}
                 title={project.title}
                 allow="autoplay; encrypted-media"
                 allowFullScreen
               />
-            </div>
+            )
           ) : (
             <Image
               src={project.imageUrl!}

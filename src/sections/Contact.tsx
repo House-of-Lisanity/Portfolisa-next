@@ -1,6 +1,6 @@
 export default function Contact() {
   return (
-    <section id="contact" className="contact">
+    <section id="contact" className="section">
       <h3>Get in Touch</h3>
       <p>
         I thrive in focused, detail-oriented environments where I can contribute

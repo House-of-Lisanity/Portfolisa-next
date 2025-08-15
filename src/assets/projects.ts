@@ -10,7 +10,7 @@ export const projects: Project[] = [
     imageUrl: "/eddyout.png",
     repoUrl: "https://github.com/eddyout-app/eddyout-stage.git",
     liveUrl: "https://eddyout.onrender.com/",
-    featured: true,
+    featured: false,
   },
   {
     slug: "tracklicant",
@@ -18,9 +18,10 @@ export const projects: Project[] = [
     description:
       "A job search organizer for neurodivergent users with resume parsing, job tracking, note taking, and application history. The app uses a modular Next.js frontend and GraphQL API to keep everything efficient, accessible, and private.",
     stack: ["Next.js", "TypeScript", "GraphQL", "MongoDB", "SCSS Modules"],
-    imageUrl: "/portfolisa.png",
+    videoUrl:
+      "https://res.cloudinary.com/houseoflisanity/video/upload/tracklicant_demo_n3uqq6.mp4",
     repoUrl: "https://github.com/House-of-Lisanity/Tracklicant.git",
-    // liveUrl: "
+    liveUrl: "https://tracklicant.com/",
     featured: true,
   },
   {
@@ -29,10 +30,11 @@ export const projects: Project[] = [
     description:
       "A wellness coaching platform where clients track progress, view assigned resources, and communicate with their coach. Built with React and SCSS on the frontend and a fully custom GraphQL backend using MongoDB and JWT-based auth.",
     stack: ["React", "TypeScript", "GraphQL", "MongoDB", "Tailwind CSS"],
-    // imageUrl: "/pokedex.png",
+    videoUrl:
+      "https://res.cloudinary.com/houseoflisanity/video/upload/Higher_Being_Demo_jy0kne.mp4",
     repoUrl: "https://github.com/House-of-Lisanity/HigherBeing.git",
-    // liveUrl: "https://higher-being.vercel.app/",
-    featured: false,
+    liveUrl: "https://higherbeing.online/",
+    featured: true,
   },
   {
     slug: "farmers-market-vendors",

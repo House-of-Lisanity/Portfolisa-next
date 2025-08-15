@@ -29,6 +29,7 @@ export default function ProjectPage({ project }: { project: Project }) {
     project;
 
   const isGoogleDrive = videoUrl?.includes("drive.google.com");
+  const isMp4 = videoUrl?.toLowerCase().endsWith(".mp4");
 
   return (
     <>
@@ -41,26 +42,38 @@ export default function ProjectPage({ project }: { project: Project }) {
         <h1 className="text-3xl font-bold text-primary">{title}</h1>
 
         {(videoUrl || imageUrl) && (
-          <div className="w-full aspect-video rounded-md overflow-hidden shadow-md">
+          <div className="media-wrapper">
             {videoUrl ? (
-              <iframe
-                src={
-                  isGoogleDrive
-                    ? videoUrl.replace("/view", "/preview")
-                    : videoUrl
-                }
-                title={title}
-                allow="autoplay; encrypted-media"
-                allowFullScreen
-                className="w-full h-full"
-              />
+              isGoogleDrive ? (
+                <iframe
+                  src={videoUrl.replace("/view", "/preview")}
+                  title={title}
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                />
+              ) : isMp4 ? (
+                <video
+                  src={videoUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                />
+              ) : (
+                <iframe
+                  src={videoUrl}
+                  title={title}
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                />
+              )
             ) : (
               <Image
                 src={imageUrl!}
                 alt={`${title} screenshot`}
                 width={960}
                 height={540}
-                className="w-full h-auto rounded"
               />
             )}
           </div>

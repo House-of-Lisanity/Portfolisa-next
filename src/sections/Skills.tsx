@@ -1,6 +1,6 @@
 export default function Skills() {
   return (
-    <section id="skills">
+    <section id="skills" className="section">
       <h3>Skills & Technologies</h3>
       <p>
         My toolkit includes: HTML, CSS, JavaScript, React, TypeScript, Node.js,
